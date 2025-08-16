@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2024 9th Class Result</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      text-align: center;
+      padding: 20px;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 350px;
+      margin: auto;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    }
+    h1 {
+      color: darkred;
+    }
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 5px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      padding: 10px 20px;
+      background: darkred;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .error {
+      color: red;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .recent {
+      margin-top: 20px;
+      text-align: left;
+    }
+    .recent ul {
+      list-style: none;
+      padding: 0;
+    }
+    .recent li {
+      background: #eee;
+      padding: 8px;
+      margin: 5px 0;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>2024 9th Class Result</h1>
+    <form id="resultForm">
+      <input type="text" id="roll" placeholder="Roll Number" required><br>
+      <input type="text" id="cnic" placeholder="Father CNIC" required><br>
+      <button type="submit">Check Result</button>
+    </form>
+    <div class="error" id="errorMsg"></div>
+
+    <div class="recent">
+      <h3>Recently Viewed</h3>
+      <ul id="recentList"></ul>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("resultForm");
+    const errorMsg = document.getElementById("errorMsg");
+    const recentList = document.getElementById("recentList");
+
+    // Load previous data
+    let viewed = JSON.parse(localStorage.getItem("recentlyViewed")) || [];
+
+    function showRecentlyViewed() {
+      recentList.innerHTML = "";
+      viewed.forEach(item => {
+        let li = document.createElement("li");
+        li.textContent = `Roll: ${item.roll}, CNIC: ${item.cnic}`;
+        recentList.appendChild(li);
+      });
+    }
+    showRecentlyViewed();
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const roll = document.getElementById("roll").value;
+      const cnic = document.getElementById("cnic").value;
+
+      // Save in local storage
+      viewed.push({ roll, cnic });
+      localStorage.setItem("recentlyViewed", JSON.stringify(viewed));
+
+      // Show error message
+      errorMsg.textContent = "Apka result 20 tareek ko live hoga";
+
+      showRecentlyViewed();
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
